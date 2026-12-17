@@ -4,14 +4,12 @@
   <meta charset="utf-8">
   <title>أبو مارك للنجارة والديكور | الكويت</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="أبو مارك للنجارة والديكور في جميع مناطق الكويت (العاصمة، حولي، السالمية، الفروانية، الأحمدي، الجهراء، مبارك الكبير): تفصيل مطابخ، غرف نوم، ديوانيات، دريسنج روم وأبواب وكبتات حسب الطلب بخشب زين وشغل نظيف وتسليم بالموعد.">
+  <meta name="description" content="أبو مارك للنجارة والديكور في جميع مناطق الكويت: تفصيل مطابخ، غرف نوم، ديوانيات، دريسنج روم وأبواب وكبتات حسب الطلب بخشب زين وشغل نظيف وتسليم بالموعد.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0C3442">
   <meta name="google-site-verification" content="IURwJa4d7v8R7eRLeIO3bo6i0QtFA2i08MBXs5chR_Q">
 
-  <!-- تأكد إن الرابط ده مطابق لاسم المستودع الفعلي على GitHub (abumark أو abumark-kwcom) -->
   <link rel="canonical" href="https://markromany723-it.github.io/abumark/">
-
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C3442'/%3E%3Cpath d='M16 44L32 14l16 30H40l-8-15-8 15z' fill='%23D8A86C'/%3E%3Crect x='22' y='36' width='20' height='5' rx='2' fill='%23D8A86C'/%3E%3C/svg%3E">
 
   <meta property="og:site_name" content="أبو مارك للنجارة والديكور">
@@ -43,15 +41,10 @@
       "@type": "PostalAddress",
       "addressCountry": "KW"
     },
-    "areaServed": [
-      { "@type": "Country", "name": "الكويت" },
-      { "@type": "AdministrativeArea", "name": "محافظة العاصمة" },
-      { "@type": "AdministrativeArea", "name": "محافظة حولي" },
-      { "@type": "AdministrativeArea", "name": "محافظة الفروانية" },
-      { "@type": "AdministrativeArea", "name": "محافظة الأحمدي" },
-      { "@type": "AdministrativeArea", "name": "محافظة الجهراء" },
-      { "@type": "AdministrativeArea", "name": "محافظة مبارك الكبير" }
-    ],
+    "areaServed": {
+      "@type": "Country",
+      "name": "Kuwait"
+    },
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -100,7 +93,7 @@
         "name": "هل فيه ضمان على الشغل؟",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "إيه نعم، على كل شغلنا ضمان سنة على التركيب والمفصلات."
+          "text": "إيه نعم، على كل شغلنا ضمان على التركيب والمفصلات."
         }
       }
     ]
@@ -110,25 +103,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;family=Reem+Kufi:wght@500;700&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 
   <style>
-    html { scroll-behavior: smooth; }
-    section, .cat { scroll-margin-top: 68px; }
+    :root { --accent-ink: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { :root { --accent-ink: #0C3442; } }
 
-    /* شريط تنقل مستقل بالكامل لا يعتمد على .wrap في style.css */
+    * { box-sizing: border-box; }
+    section, .cat { scroll-margin-top: 68px; }
+    .ltr-fix { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .rough, .blade, .curl { pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rough, .blade, .curl { display: none; }
+      .hero-in { opacity: 1; animation: none; }
+    }
+
     .site-nav {
       position: sticky;
       top: 0;
       z-index: 90;
       background: #0C3442;
-      border-bottom: 2px solid #6B4220;
-      font-family: 'Cairo', sans-serif;
+      border-bottom: 2px solid var(--accent, #A87A1F);
     }
     .site-nav .nav-in {
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 10px 18px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -139,8 +140,8 @@
     }
     .site-nav .nav-in::-webkit-scrollbar { display: none; }
     .site-nav .nav-brand {
-      color: #F6EFE6;
-      font-family: 'Reem Kufi', sans-serif;
+      color: #EEF3F2;
+      font-family: 'Reem Kufi', 'Cairo', Tahoma, sans-serif;
       font-weight: 700;
       font-size: 1.05rem;
       text-decoration: none;
@@ -152,76 +153,423 @@
       gap: 18px;
     }
     .site-nav .nav-links a {
-      color: #E7DFD3;
+      color: #D8E4E3;
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
       transition: color 0.2s ease;
     }
-    .site-nav .nav-links a:hover { color: #D8A86C; }
+    .site-nav .nav-links a:hover { color: var(--accent, #A87A1F); }
 
     .areas-note {
-      margin-top: 18px;
-      padding: 12px 16px;
-      background: rgba(12, 52, 66, 0.06);
-      border-right: 4px solid #6B4220;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      line-height: 1.7;
+      margin: 22px 0 0;
+      padding: 14px 18px;
+      background: var(--panel, #FFFFFF);
+      border: 1px solid var(--line, #D2DDDB);
+      border-inline-start: 5px solid var(--accent, #A87A1F);
+      border-radius: 4px;
+      font-size: 15.5px;
+      line-height: 1.75;
     }
 
-    /* تبويبات معرض الأعمال بأولوية أعلى حتى لا يتعارض مع style.css */
     section#works nav.jump a.active {
-      background: #0C3442;
-      color: #FFFFFF;
-      border-color: #0C3442;
+      background: var(--accent, #A87A1F);
+      border-color: var(--accent, #A87A1F);
+      color: var(--accent-ink, #FFFFFF);
     }
-    section#works .cat.is-hidden {
-      display: none;
-    }
-    section#works .cat {
-      animation: catFadeIn 0.22s ease;
-    }
+    section#works .cat { margin-bottom: 0; animation: catFadeIn 0.22s ease; }
+    section#works .cat.is-hidden { display: none; }
     @keyframes catFadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* توحيد مقاسات صور المعرض */
-    .gal .tile img {
-      width: 100%;
+    .tile {
+      position: relative;
+      margin: 0;
       aspect-ratio: 4 / 3;
-      height: auto;
-      display: block;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--wood, #8B5E3C);
+    }
+    .tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+      display: block;
     }
-    .gal .tile.img-missing img {
-      display: none;
+    .tile.img-missing {
+      background: repeating-linear-gradient(95deg, rgba(0,0,0,0.10) 0 2px, transparent 2px 13px), var(--wood, #8B5E3C);
     }
-    .gal .tile.img-missing::before {
+    .tile.img-missing img { display: none; }
+    .tile.img-missing::before {
       content: "الصورة قيد الإضافة";
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      background: #F4EFE8;
-      color: #6B4220;
+      padding-bottom: 26px;
+      color: rgba(255,255,255,0.92);
       font-weight: 700;
-      font-size: 0.95rem;
-      border: 1px dashed rgba(107, 66, 32, 0.45);
-      border-radius: 8px;
-      box-sizing: border-box;
+      font-size: 16px;
+      text-align: center;
     }
+    .tile.img-missing figcaption { transform: none; }
 
-    /* الأسئلة الشائعة */
-    .faq-list {
-      max-width: 780px;
-      margin: 24px auto 0;
+    #faq { background: var(--panel, #FFFFFF); }
+    .faq-list { max-width: 780px; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--bg, #EEF3F2);
+      border: 1px solid var(--line, #D2DDDB);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 16px 20px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink, #0C3442);
+      list-style: none;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
-    .faq-item {
-      background: #FFFFFF;
-      border: 1px solid rgba
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent, #A87A1F);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin: 0; padding: 0 20px 18px; color: var(--muted, #4F6870); line-height: 1.8; }
+
+    section.contact { background: #0C3442; color: #EEF3F2; }
+    section.contact .lead { color: rgba(238,243,242,0.82); }
+    section.contact .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 680px) { section.contact .ways { grid-template-columns: 1fr; } }
+    section.contact .way { color: #EEF3F2; border: 1.5px solid rgba(255,255,255,0.28); }
+    section.contact .way-hours { grid-column: 1 / -1; justify-content: center; }
+
+    .ico svg, .bi svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 95;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    .wa-float svg { width: 30px; height: 30px; fill: currentColor; stroke: none; display: block; }
+
+    @media (max-width: 768px) {
+      footer { padding-bottom: 88px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="التنقل الرئيسي">
+  <div class="nav-in">
+    <a class="nav-brand" href="#top">أبو مارك</a>
+    <div class="nav-links">
+      <a href="#services">الخدمات</a>
+      <a href="#works">أعمالنا</a>
+      <a href="#process">خطوات الشغل</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#contact">تواصل معنا</a>
+    </div>
+  </div>
+</nav>
+
+<header class="board" id="top">
+  <div class="rough"></div>
+  <div class="blade"></div>
+  <svg class="towers" viewBox="0 0 130 300" fill="#0C3442" aria-hidden="true"><path d="M58 0h4l9 300H49z"></path><ellipse cx="60" cy="190" rx="15" ry="13"></ellipse><ellipse cx="60" cy="235" rx="11" ry="9"></ellipse><path d="M96 90h3l7 210H89z"></path><ellipse cx="97" cy="205" rx="9" ry="8"></ellipse><path d="M28 150h3l6 150H22z"></path></svg>
+  <svg class="curl" width="46" height="46" style="right:70%;animation-delay:0.9s" viewBox="0 0 46 46" fill="none" stroke="#6B4220" stroke-width="3" aria-hidden="true"><path d="M4 40c20 4 38-8 36-22-2-12-20-12-22-2-1 7 8 9 11 4"></path></svg>
+  <svg class="curl" width="46" height="46" style="right:48%;animation-delay:1.5s" viewBox="0 0 46 46" fill="none" stroke="#6B4220" stroke-width="3" aria-hidden="true"><path d="M4 40c20 4 38-8 36-22-2-12-20-12-22-2-1 7 8 9 11 4"></path></svg>
+  <svg class="curl" width="46" height="46" style="right:22%;animation-delay:2.1s" viewBox="0 0 46 46" fill="none" stroke="#6B4220" stroke-width="3" aria-hidden="true"><path d="M4 40c20 4 38-8 36-22-2-12-20-12-22-2-1 7 8 9 11 4"></path></svg>
+  <div class="wrap">
+    <div class="hero-in">
+      <h1>
+        <span class="nm">أبو مارك</span>
+        <small>للنجارة والديكور</small>
+      </h1>
+      <p>حيّاكم الله. نفصّل مطابخ وغرف نوم وديوانيات وأبواب وكبتات بخشب زين وشغل نظيف، وتسليم بالموعد في جميع مناطق الكويت.</p>
+      <div class="btns">
+        <a class="btn solid" href="https://wa.me/96565195459?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%BA%D9%84%20%D9%86%D8%AC%D8%A7%D8%B1%D8%A9" target="_blank" rel="noopener"><span class="bi"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><g transform="translate(7.3 7.3) scale(.4)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></g></svg></span>كلمنا على واتساب</a>
+        <a class="btn ghost" href="#works">شوف شغلنا</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <h2>شنو نسوي</h2>
+    <p class="lead">أي شي من الخشب في بيتك أو ديوانيتك أو محلك، من الفكرة لين التركيب.</p>
+    <div class="grid">
+      <div class="svc">
+        <h3>مطابخ وكاونترات</h3>
+        <p>مطابخ خشب وإم دي إف بتقسيم يستغل كل سنتيمتر.</p>
+      </div>
+      <div class="svc">
+        <h3>غرف نوم وأطفال</h3>
+        <p>سراير ودواليب ومكاتب على مقاس الغرفة والميزانية.</p>
+      </div>
+      <div class="svc">
+        <h3>ديوانيات ومجالس</h3>
+        <p>رفوف وكبتات وتجهيز ديوانيتك بشكل يليق بالضيوف.</p>
+      </div>
+      <div class="svc">
+        <h3>دريسنج وخزائن</h3>
+        <p>خزائن حائط ودريسنج روم بتقسيم حسب أغراضك.</p>
+      </div>
+      <div class="svc">
+        <h3>أبواب وكبتات</h3>
+        <p>أبواب داخلية وخارجية وكبتات بقياسات دقيقة.</p>
+      </div>
+      <div class="svc">
+        <h3>ترميم وصيانة</h3>
+        <p>نجدد الأثاث القديم ونغير الدهان والمفصلات والأدراج.</p>
+      </div>
+    </div>
+    <p class="areas-note"><strong>نخدم جميع مناطق الكويت:</strong> العاصمة، حولي، السالمية، الفروانية، الأحمدي، الجهراء، ومبارك الكبير.</p>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2>معرض أعمالنا</h2>
+    <p class="lead">اختر القسم وشوف نماذج من شغل انسلّم لأصحابه.</p>
+
+    <nav class="jump" aria-label="أقسام الأعمال" role="tablist">
+      <a href="#kitchens" role="tab" data-cat="kitchens" aria-controls="kitchens" aria-selected="true" class="active">مطابخ</a>
+      <a href="#bedrooms" role="tab" data-cat="bedrooms" aria-controls="bedrooms" aria-selected="false">غرف نوم</a>
+      <a href="#diwaniya" role="tab" data-cat="diwaniya" aria-controls="diwaniya" aria-selected="false">ديوانيات ومجالس</a>
+      <a href="#dressing" role="tab" data-cat="dressing" aria-controls="dressing" aria-selected="false">دريسنج وخزائن</a>
+      <a href="#doors" role="tab" data-cat="doors" aria-controls="doors" aria-selected="false">أبواب وكبتات</a>
+    </nav>
+
+    <div class="cat" id="kitchens" role="tabpanel">
+      <h3>مطابخ</h3>
+      <div class="gal">
+        <figure class="tile">
+          <img src="images/kitchen-1.webp" alt="تفصيل مطبخ خشب حديث في الكويت" width="800" height="600" loading="eager" decoding="async">
+          <figcaption><b>مطبخ تفصيل</b></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="cat" id="bedrooms" role="tabpanel">
+      <h3>غرف نوم</h3>
+      <div class="gal">
+        <figure class="tile">
+          <img src="images/bedroom-1.webp" alt="تفصيل غرفة نوم مع دولاب على المقاس في الكويت" width="800" height="600" loading="lazy" decoding="async">
+          <figcaption><b>غرفة نوم كاملة</b></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="cat" id="diwaniya" role="tabpanel">
+      <h3>ديوانيات ومجالس</h3>
+      <div class="gal">
+        <figure class="tile">
+          <img src="images/diwaniya-1.webp" alt="تجهيز ديوانية بخشب ورفوف تفصيل في الكويت" width="800" height="600" loading="lazy" decoding="async">
+          <figcaption><b>تجهيز ديوانية</b></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="cat" id="dressing" role="tabpanel">
+      <h3>دريسنج وخزائن</h3>
+      <div class="gal">
+        <figure class="tile">
+          <img src="images/dressing-1.webp" alt="دريسنج روم وخزائن حائط بتقسيم عملي في الكويت" width="800" height="600" loading="lazy" decoding="async">
+          <figcaption><b>دريسنج روم وخزائن</b></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="cat" id="doors" role="tabpanel">
+      <h3>أبواب وكبتات</h3>
+      <div class="gal">
+        <figure class="tile">
+          <img src="images/door-1.webp" alt="أبواب خشب داخلية وكبتات تفصيل في الكويت" width="800" height="600" loading="lazy" decoding="async">
+          <figcaption><b>أبواب وكبتات تفصيل</b></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>كيف يمشي الشغل</h2>
+    <p class="lead">أربع خطوات واضحة من أول اتصال لين التسليم.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>معاينة</h3>
+        <p>ننزل لموقعك ونقيس ونسمع طلبك.</p>
+      </div>
+      <div class="step">
+        <h3>تصميم وسعر</h3>
+        <p>رسمة مبدئية وسعر مكتوب قبل البدء.</p>
+      </div>
+      <div class="step">
+        <h3>تنفيذ</h3>
+        <p>تصنيع بالورشة وصور توصلك أثناء الشغل.</p>
+      </div>
+      <div class="step">
+        <h3>تركيب وتسليم</h3>
+        <p>نركّب عندك مع ضمان على التركيب والمفصلات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>أسئلة شائعة</h2>
+    <p class="lead">إجابات سريعة قبل لا تتواصل معانا.</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>هل المعاينة وأخذ المقاسات متاحة في جميع مناطق الكويت؟</summary>
+        <p>أيوه نعم، بنوصل لجميع مناطق الكويت.</p>
+      </details>
+      <details class="faq-item">
+        <summary>شنو أنواع الخشب والمواد اللي تشتغلون فيها؟</summary>
+        <p>نشتغل بالخشب الطبيعي وإم دي إف (MDF) مقاوم للرطوبة والحرارة حسب طبيعة المكان وميزانيتك، مع مفصلات وسكك أدراج عملية تعيش معك.</p>
+      </details>
+      <details class="faq-item">
+        <summary>كم ياخذ وقت تفصيل المطبخ أو غرفة النوم؟</summary>
+        <p>المدة تعتمد على حجم الشغل ونوع التشطيب، ونتفق معاك على موعد تسليم واضح ومكتوب قبل لا نبدأ التنفيذ، ونرسل لك صور من الورشة أول بأول.</p>
+      </details>
+      <details class="faq-item">
+        <summary>هل فيه ضمان على الشغل؟</summary>
+        <p>إيه نعم، على كل شغلنا ضمان على التركيب والمفصلات.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>تواصل معنا</h2>
+    <p class="lead">كلمنا وراح نرد عليك بسعر تقريبي بنفس اليوم.</p>
+    <div class="ways">
+
+      <a class="way" href="https://wa.me/96565195459?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%BA%D9%84%20%D9%86%D8%AC%D8%A7%D8%B1%D8%A9" target="_blank" rel="noopener">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><g transform="translate(7.3 7.3) scale(.4)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></g></svg></span>
+        <span class="txt"><small>واتساب</small><b class="ltr-fix" dir="ltr">+965 6519 5459</b></span>
+      </a>
+
+      <a class="way" href="tel:+96565195459">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+        <span class="txt"><small>اتصال مباشر</small><b class="ltr-fix" dir="ltr">+965 6519 5459</b></span>
+      </a>
+
+      <a class="way" href="https://www.instagram.com/romanyfacebook" target="_blank" rel="noopener">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><path d="M17.5 6.5h.01"></path></svg></span>
+        <span class="txt"><small>انستقرام</small><b class="ig-name ltr-fix" dir="ltr">@romanyfacebook</b></span>
+      </a>
+
+      <div class="way">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+        <span class="txt"><small>مناطق الخدمة</small><b>جميع مناطق الكويت</b></span>
+      </div>
+
+      <div class="way way-hours">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+        <span class="txt"><small>مواعيد العمل</small><b>طوال الأسبوع: 24 ساعة</b></span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 أبو مارك للنجارة والديكور - الكويت</span>
+</footer>
+
+<a class="wa-float" href="https://wa.me/96565195459?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B4%D8%BA%D9%84%20%D9%86%D8%AC%D8%A7%D8%B1%D8%A9" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب">
+  <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.67-1.41 1.29-1.94 1.37-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.37z"></path></svg>
+</a>
+
+<script>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('#works .jump a[data-cat]'));
+    const cats = Array.from(document.querySelectorAll('#works .cat'));
+    if (!tabs.length || !cats.length) return;
+
+    function showCat(catId) {
+      tabs.forEach(function (t) {
+        const active = t.dataset.cat === catId;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      cats.forEach(function (c) {
+        c.classList.toggle('is-hidden', c.id !== catId);
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function (e) {
+        e.preventDefault();
+        const catId = tab.dataset.cat;
+        showCat(catId);
+        try {
+          if (history.replaceState) {
+            history.replaceState(null, '', '#' + catId);
+          }
+        } catch (_) {}
+      });
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    const initialCat = cats.some(function (c) { return c.id === initialHash; })
+      ? initialHash
+      : tabs[0].dataset.cat;
+    showCat(initialCat);
+
+    window.addEventListener('hashchange', function () {
+      const h = window.location.hash.replace('#', '');
+      if (cats.some(function (c) { return c.id === h; })) showCat(h);
+    });
+
+    document.querySelectorAll('#works .tile img').forEach(function (img) {
+      function markMissing() {
+        const tile = img.closest('.tile');
+        if (tile) tile.classList.add('img-missing');
+      }
+      img.addEventListener('error', markMissing);
+      if (img.complete && img.naturalWidth === 0) markMissing();
+    });
+  })();
+</script>
+
+</body>
+</html>
