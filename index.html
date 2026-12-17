@@ -9,20 +9,17 @@
   <meta name="theme-color" content="#0C3442">
   <meta name="google-site-verification" content="IURwJa4d7v8R7eRLeIO3bo6i0QtFA2i08MBXs5chR_Q">
 
-  <!-- تم توحيد الرابط الأساسي هنا وفي og:url والـ Schema -->
+  <!-- تأكد إن الرابط ده مطابق لاسم المستودع الفعلي على GitHub (abumark أو abumark-kwcom) -->
   <link rel="canonical" href="https://markromany723-it.github.io/abumark/">
 
-  <!-- أيقونة الموقع (Favicon) تشتغل مباشرة بدون ملف إضافي -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C3442'/%3E%3Cpath d='M16 44L32 14l16 30H40l-8-15-8 15z' fill='%23D8A86C'/%3E%3Crect x='22' y='36' width='20' height='5' rx='2' fill='%23D8A86C'/%3E%3C/svg%3E">
 
-  <!-- وسوم المشاركة على واتساب وفيسبوك وتويتر -->
   <meta property="og:site_name" content="أبو مارك للنجارة والديكور">
   <meta property="og:title" content="أبو مارك للنجارة والديكور | الكويت">
   <meta property="og:description" content="تفصيل مطابخ وغرف نوم وديوانيات ودريسنج روم وأبواب وكبتات حسب الطلب في جميع مناطق الكويت.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://markromany723-it.github.io/abumark/">
   <meta property="og:locale" content="ar_KW">
-  <!-- ارفع صورة معاينة بمقاس 1200x630 داخل مجلد images باسم og-cover.jpg -->
   <meta property="og:image" content="https://markromany723-it.github.io/abumark/images/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,7 +30,6 @@
   <meta name="twitter:description" content="تفصيل مطابخ وغرف نوم وديوانيات وأبواب وكبتات حسب الطلب في جميع مناطق الكويت.">
   <meta name="twitter:image" content="https://markromany723-it.github.io/abumark/images/og-cover.jpg">
 
-  <!-- بيانات النشاط التجاري المنظمة لجوجل (مطابقة للمعلومات الظاهرة في الصفحة) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,7 +66,6 @@
   }
   </script>
 
-  <!-- بيانات الأسئلة الشائعة لجوجل (مطابقة لقسم FAQ بالأسفل) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -117,11 +112,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;family=Reem+Kufi:wght@500;700&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
-  <!-- تنسيقات خفيفة للإضافات الجديدة فقط ومتناسقة مع ألوان الموقع -->
   <style>
     html { scroll-behavior: smooth; }
     section, .cat { scroll-margin-top: 68px; }
 
+    /* شريط تنقل مستقل بالكامل لا يعتمد على .wrap في style.css */
     .site-nav {
       position: sticky;
       top: 0;
@@ -131,11 +126,13 @@
       font-family: 'Cairo', sans-serif;
     }
     .site-nav .nav-in {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 10px 0;
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
@@ -173,15 +170,16 @@
       line-height: 1.7;
     }
 
-    #works .jump a.active {
+    /* تبويبات معرض الأعمال بأولوية أعلى حتى لا يتعارض مع style.css */
+    section#works nav.jump a.active {
       background: #0C3442;
       color: #FFFFFF;
       border-color: #0C3442;
     }
-    #works .cat.is-hidden {
+    section#works .cat.is-hidden {
       display: none;
     }
-    #works .cat {
+    section#works .cat {
       animation: catFadeIn 0.22s ease;
     }
     @keyframes catFadeIn {
@@ -189,8 +187,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* توحيد مقاسات صور المعرض */
     .gal .tile img {
       width: 100%;
+      aspect-ratio: 4 / 3;
       height: auto;
       display: block;
       object-fit: cover;
@@ -204,14 +204,17 @@
       align-items: center;
       justify-content: center;
       aspect-ratio: 4 / 3;
+      width: 100%;
       background: #F4EFE8;
       color: #6B4220;
       font-weight: 700;
       font-size: 0.95rem;
       border: 1px dashed rgba(107, 66, 32, 0.45);
       border-radius: 8px;
+      box-sizing: border-box;
     }
 
+    /* الأسئلة الشائعة */
     .faq-list {
       max-width: 780px;
       margin: 24px auto 0;
@@ -221,26 +224,4 @@
     }
     .faq-item {
       background: #FFFFFF;
-      border: 1px solid rgba(107, 66, 32, 0.22);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .faq-item summary {
-      padding: 16px 20px;
-      cursor: pointer;
-      font-weight: 700;
-      color: #0C3442;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after {
-      content: "+";
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #6B4220;
-      flex-shrink: 0;
-      line-height: 1
+      border: 1px solid rgba
